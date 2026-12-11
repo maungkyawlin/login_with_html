@@ -6,7 +6,8 @@
 
 - Login, register နဲ့ forgot-password UI စာမျက်နှာများ
 - `index.html` မှာ responsive personal blog home page
-- Login, register နဲ့ forgot-password UI စာမျက်နှာများ
+- `about.html` မှာ blog ရေးသူနဲ့ journal အကြောင်း
+- `contact.html` မှာ frontend demo contact form
 - Project ထဲက `images/` ပုံများကို အသုံးပြုထားသော blog နဲ့ form styling
 
 ### ဖိုင်ဖွဲ့စည်းပုံ
@@ -15,6 +16,8 @@
 .
 ├── index.html          # Personal blog home page
 ├── blog.css            # Blog home page အတွက် responsive CSS
+├── about.html          # About page
+├── contact.html        # Contact form UI
 ├── login.html          # Login UI
 ├── register.html       # Register UI
 ├── forgetpassword.html # Forgot-password UI
@@ -33,6 +36,7 @@
 
 2. VS Code မှာ folder ကိုဖွင့်ပြီး `index.html` ကို Live Server နဲ့ဖွင့်ပါ။ ဒီဖိုင်က blog home page ဖြစ်ပါတယ်။
 3. Login UI ကိုသီးခြားကြည့်ရန် `login.html` ကိုဖွင့်ပါ။ Login, register နဲ့ forgot-password စာမျက်နှာများသည် UI ဥပမာများသာဖြစ်ပြီး backend ချိတ်ဆက်ထားခြင်း မရှိပါ။
+4. `about.html` နဲ့ `contact.html` ကို navigation ကနေ ကြည့်နိုင်ပါတယ်။ Contact form က demo ဖြစ်ပြီး message မပို့ပါ။
 
 > **သတိပြုရန်:** Login, register နဲ့ forgot-password form များသည် အလုပ်လုပ်သော authentication မဟုတ်ပါ။ တကယ့် account ဖန်တီးခြင်း၊ ဝင်ရောက်ခွင့်စစ်ဆေးခြင်း သို့မဟုတ် password ပြန်လည်သတ်မှတ်ခြင်းအတွက် backend လိုအပ်ပါတယ်။
 
@@ -75,7 +79,7 @@ git commit -m "Add beginner README"
 
 ### GitHub မှာ repository ဖန်တီးပြီး ချိတ်ဆက်ခြင်း
 
-1. GitHub дээр шинэ repository တစ်ခုဖန်တီးပါ။ ဒီ project ကို push လုပ်မယ်ဆိုရင် repository ကို README မပါဘဲ ဖန်တီးတာက စတင်သူအတွက် ပိုလွယ်ပါတယ်။
+1. GitHub မှာ repository အသစ်တစ်ခုဖန်တီးပါ။ ဒီ project ကို push လုပ်မယ်ဆိုရင် repository ကို README မပါဘဲ ဖန်တီးတာက စတင်သူအတွက် ပိုလွယ်ပါတယ်။
 2. လက်ရှိ project က ဘယ် remote repository နဲ့ ချိတ်ထားသလဲ စစ်ပါ။
 
    ```bash

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Meet Aung and discover the story and ideas behind Slow Notes.">
+    <meta name="theme-color" content="#f6f5ef">
+    <title>About — Slow Notes</title>
+    <link rel="stylesheet" href="blog.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="index.html" aria-label="Slow Notes home">
+                <span class="brand-icon" aria-hidden="true">s</span>
+                <span>slow notes<span class="brand-period">.</span></span>
+            </a>
+            <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+                <span></span><span></span>
+            </button>
+            <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+                <a class="nav-link" href="index.html#home">Home</a>
+                <a class="nav-link" href="index.html#journal">Journal</a>
+                <a class="nav-link" href="about.html" aria-current="page">About</a>
+                <a class="nav-link" href="contact.html">Contact</a>
+                <a class="nav-cta" href="index.html#journal">Read the journal <span aria-hidden="true">↗</span></a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="page-hero container">
+            <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> A LITTLE ABOUT THIS JOURNAL</p>
+            <h1>A life of little<br><em>noticings.</em></h1>
+            <p class="page-hero-copy">The places we find, the people we meet, and the small details that make an ordinary day stay with us.</p>
+        </section>
+
+        <section class="about-story container">
+            <figure class="about-portrait">
+                <img src="images/view.jpg" alt="A quiet green field beneath a dramatic evening sky">
+                <figcaption>Somewhere along the way</figcaption>
+            </figure>
+            <div class="about-story-copy">
+                <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> HELLO, I'M AUNG</p>
+                <h2>Always taking<br>the <em>scenic route.</em></h2>
+                <p>I started Slow Notes as a place to keep the moments I didn't want to rush past: a path disappearing into the hills, a long conversation over tea, the last light finding its way through the trees.</p>
+                <p>These pages are part travel journal, part collection of everyday thoughts. I hope they remind you to look around, take your time, and find a little wonder wherever you are.</p>
+                <a class="about-link" href="contact.html">Send me a note <span aria-hidden="true">↗</span></a>
+            </div>
+        </section>
+
+        <section class="principles-section">
+            <div class="container">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> A FEW THINGS I BELIEVE</p>
+                        <h2>Notes to <em>self.</em></h2>
+                    </div>
+                    <p class="section-note">A small compass for all the wandering.</p>
+                </div>
+                <div class="principle-grid">
+                    <article class="principle-card">
+                        <span class="principle-number">01 / GO SLOW</span>
+                        <h3>There is no prize for rushing.</h3>
+                        <p>Leave enough room in the day to notice where you are.</p>
+                    </article>
+                    <article class="principle-card">
+                        <span class="principle-number">02 / STAY CURIOUS</span>
+                        <h3>Take the unfamiliar road.</h3>
+                        <p>The best stories often start with “I wonder what's down there.”</p>
+                    </article>
+                    <article class="principle-card">
+                        <span class="principle-number">03 / KEEP A NOTE</span>
+                        <h3>Small things are the big things.</h3>
+                        <p>Write it down, take a picture, or simply remember how it felt.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-cta container">
+            <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> KEEP WANDERING</p>
+            <h2>There are more stories<br>just <em>around the bend.</em></h2>
+            <a class="button button-dark" href="index.html#journal">Explore the journal <span aria-hidden="true">→</span></a>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <a class="brand footer-brand" href="index.html">
+                <span class="brand-icon" aria-hidden="true">s</span>
+                <span>slow notes<span class="brand-period">.</span></span>
+            </a>
+            <p>Walk slowly. Notice the lovely things.</p>
+            <a href="contact.html" class="footer-top">SAY HELLO ↗</a>
+            <small>© 2026 Slow Notes by Aung</small>
+        </div>
+    </footer>
+
+    <script>
+        const menuToggle = document.querySelector(".menu-toggle");
+        const siteNav = document.querySelector(".site-nav");
+
+        menuToggle.addEventListener("click", () => {
+            const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+            menuToggle.setAttribute("aria-expanded", String(!isOpen));
+            menuToggle.setAttribute("aria-label", isOpen ? "Open menu" : "Close menu");
+            siteNav.classList.toggle("is-open", !isOpen);
+        });
+
+        siteNav.addEventListener("click", event => {
+            if (event.target.closest("a")) {
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.setAttribute("aria-label", "Open menu");
+                siteNav.classList.remove("is-open");
+            }
+        });
+    </script>
+</body>
+</html>
