@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Get in touch with Aung through the Slow Notes contact page.">
+    <meta name="theme-color" content="#f6f5ef">
+    <title>Contact — Slow Notes</title>
+    <link rel="stylesheet" href="blog.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="index.html" aria-label="Slow Notes home">
+                <span class="brand-icon" aria-hidden="true">s</span>
+                <span>slow notes<span class="brand-period">.</span></span>
+            </a>
+            <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+                <span></span><span></span>
+            </button>
+            <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+                <a class="nav-link" href="index.html#home">Home</a>
+                <a class="nav-link" href="index.html#journal">Journal</a>
+                <a class="nav-link" href="about.html">About</a>
+                <a class="nav-link" href="contact.html" aria-current="page">Contact</a>
+                <a class="nav-cta" href="index.html#journal">Read the journal <span aria-hidden="true">↗</span></a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="page-hero container contact-page-hero">
+            <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> NOTES ARE BETTER SHARED</p>
+            <h1>Drop a line.<br><em>Say hello.</em></h1>
+            <p class="page-hero-copy">Have a place I should visit, a story to share, or just want to say hi? I'd love to hear from you.</p>
+        </section>
+
+        <section class="container contact-layout">
+            <aside class="contact-copy">
+                <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> THE INBOX IS OPEN</p>
+                <h2>Good conversations<br>start <em>somewhere.</em></h2>
+                <p>Use the form to send a note. This is a front-end demo, so your message won't be sent or stored.</p>
+                <div class="contact-aside-note">
+                    <span aria-hidden="true">✳</span>
+                    <p>Favorite topics: quiet trails, good books, and places with really good tea.</p>
+                </div>
+                <a class="about-link" href="about.html">A little more about me <span aria-hidden="true">↗</span></a>
+            </aside>
+
+            <form class="contact-form" id="contact-form">
+                <div class="form-field">
+                    <label for="contact-name">Your name</label>
+                    <input id="contact-name" name="name" type="text" autocomplete="name" placeholder="How should I call you?" required>
+                </div>
+                <div class="form-field">
+                    <label for="contact-email">Email address</label>
+                    <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+                </div>
+                <div class="form-field">
+                    <label for="contact-subject">What’s on your mind?</label>
+                    <select id="contact-subject" name="subject" required>
+                        <option value="" selected disabled>Choose a topic</option>
+                        <option value="travel">A place to recommend</option>
+                        <option value="story">A story to share</option>
+                        <option value="hello">Just saying hello</option>
+                    </select>
+                </div>
+                <div class="form-field">
+                    <label for="contact-message">Your note</label>
+                    <textarea id="contact-message" name="message" rows="5" placeholder="Write a little something..." required></textarea>
+                </div>
+                <button class="button button-dark contact-submit" type="submit">Send your note <span aria-hidden="true">→</span></button>
+                <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+                <p class="form-disclaimer">Demo form only — no message will be sent.</p>
+            </form>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <a class="brand footer-brand" href="index.html">
+                <span class="brand-icon" aria-hidden="true">s</span>
+                <span>slow notes<span class="brand-period">.</span></span>
+            </a>
+            <p>Walk slowly. Notice the lovely things.</p>
+            <a href="index.html#home" class="footer-top">BACK TO HOME ↑</a>
+            <small>© 2026 Slow Notes by Aung</small>
+        </div>
+    </footer>
+
+    <script>
+        const contactForm = document.getElementById("contact-form");
+        const formStatus = document.getElementById("form-status");
+
+        contactForm.addEventListener("submit", event => {
+            event.preventDefault();
+            if (!contactForm.reportValidity()) {
+                return;
+            }
+            formStatus.textContent = "This demo form does not send messages yet. Connect a backend to receive notes.";
+        });
+
+        const menuToggle = document.querySelector(".menu-toggle");
+        const siteNav = document.querySelector(".site-nav");
+
+        menuToggle.addEventListener("click", () => {
+            const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+            menuToggle.setAttribute("aria-expanded", String(!isOpen));
+            menuToggle.setAttribute("aria-label", isOpen ? "Open menu" : "Close menu");
+            siteNav.classList.toggle("is-open", !isOpen);
+        });
+
+        siteNav.addEventListener("click", event => {
+            if (event.target.closest("a")) {
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.setAttribute("aria-label", "Open menu");
+                siteNav.classList.remove("is-open");
+            }
+        });
+    </script>
+</body>
+</html>
